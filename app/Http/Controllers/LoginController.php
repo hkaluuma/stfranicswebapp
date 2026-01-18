@@ -42,12 +42,14 @@ class LoginController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|string|email|max:255|unique:users',
+            'recovery_email' => 'nullable|string|email|max:255',
             'password' => 'required|string|min:8|confirmed',
         ]);
 
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
+            'recovery_email' => $request->recovery_email,
             'password' => Hash::make($request->password),
         ]);
 
